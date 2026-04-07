@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-poppins: var(--font-poppins);
+  --font-roboto: var(--font-roboto);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* Backgrounds - Dark blue theme */
+  --background: #0a192f;
+  --foreground: #E5E5E5;
+  --card: #151d2e;
+  --card-foreground: #E5E5E5;
+  --popover: #151d2e;
+  --popover-foreground: #E5E5E5;
+  
+  /* Primary - Azul Ciano */
+  --primary: #00A3FF;
+  --primary-foreground: #000000;
+  
+  /* Secondary */
+  --secondary: #1a2538;
+  --secondary-foreground: #E5E5E5;
+  
+  /* Muted */
+  --muted: #1a2538;
+  --muted-foreground: #8A8A8A;
+  
+  /* Accent */
+  --accent: #0066FF;
+  --accent-foreground: #ffffff;
+  
+  /* Destructive */
+  --destructive: #ff4444;
+  
+  /* Borders */
+  --border: #2a3a50;
+  --input: #1a2538;
+  --ring: #00A3FF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-roboto), 'Roboto', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-poppins), 'Poppins', sans-serif;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Scroll margin for all sections with IDs */
+  section[id] {
+    scroll-margin-top: 100px;
+  }
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+.font-heading {
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-roboto), 'Roboto', sans-serif;
+}
+
+/* ============================================
+   SECTION BACKGROUND PATTERNS
+   ============================================ */
+
+/* Grid pattern shared by Differentials, FAQ, and Guarantee sections */
+.grid-pattern-bg {
+  background-image:
+    linear-gradient(rgba(0,163,255,0.6) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,163,255,0.6) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Parallax background — fixed on desktop, seamless gradient on mobile */
+.parallax-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .parallax-bg {
+    background-attachment: fixed;
+  }
+}
+
+@media (max-width: 767px) {
+  .parallax-bg {
+    background-image: none !important;
+    background: linear-gradient(180deg, #0c1a30 0%, #0e2240 30%, #0c1a30 60%, #0a1628 100%) !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a192f;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a4a60;
+  border-radius: 10px;
+  border: 2px solid #0a192f;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Loading screen progress bar */
+@keyframes loading-progress {
+  0% {
+    width: 0%;
+    margin-left: 0%;
+  }
+  50% {
+    width: 60%;
+    margin-left: 20%;
+  }
+  100% {
+    width: 0%;
+    margin-left: 100%;
+  }
+}
+
+/* Typewriter cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Float particle — used by LoadingScreen */
+@keyframes float-particle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-100px) translateX(50px);
+  }
+}
+
+/* Typewriter cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background-color: #00A3FF;
+  vertical-align: middle;
+  animation: cursor-blink 0.8s step-end infinite;
+}
+
+/* Skip to main content link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #00A3FF;
+  color: #000;
+  padding: 12px 24px;
+  border-radius: 8px;
+  z-index: 9999;
+  transition: top 0.3s;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"] {
+  opacity: 0;
+}
+
+img[loading="lazy"].loaded,
+img:not([loading="lazy"]) {
+  opacity: 1;
+}
+
+/* ============================================
+   TOUCH DEVICE SUPPORT
+   ============================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  .cursor-glow-effect {
+    display: none !important;
+  }
+  
+  .touch-card {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    outline: none;
+  }
+  
+  .touch-card:focus,
+  .touch-card:active {
+    transform: scale(0.98);
+    border-color: rgba(0, 163, 255, 0.5) !important;
+    box-shadow: 0 0 30px rgba(0, 163, 255, 0.2) !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-glow-effect {
+    display: block;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-float-particle,
+  .animate-shooting-star,
+  .animate-pulse,
+  .animate-bounce,
+  .logos-carousel,
+  [data-scroll-column] {
+    animation: none !important;
+  }
+  
+  .ping {
+    animation: none !important;
+  }
+}
+
+/* Improved focus states */
+:focus-visible {
+  outline: 2px solid #00A3FF;
+  outline-offset: 2px;
+}
+
+/* Minimum touch target size (44px) */
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Safe area support for devices with notches */
+@supports (padding: max(0px)) {
+  .safe-area-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
